@@ -1,5 +1,5 @@
 name: recipe_radar
-description: RecipeRadar Week 1 internship project.
+description: RecipeRadar Week 2 internship project.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,7 +10,6 @@ dependencies:
   flutter:
     sdk: flutter
 
-  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

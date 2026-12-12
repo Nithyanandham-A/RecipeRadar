@@ -1,19 +1,55 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../models/recipe.dart';
 
-class RecipeDetailScreen extends StatelessWidget {
+class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
+  final bool isFavorite;
+  final VoidCallback onFavoriteTap;
 
-  const RecipeDetailScreen({super.key, required this.recipe});
+  const RecipeDetailScreen({
+    super.key,
+    required this.recipe,
+    required this.isFavorite,
+    required this.onFavoriteTap,
+  });
+
+  @override
+  State<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
+}
+
+class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
+  late bool _isFavorite;
+
+  @override
+  void initState() {
+    super.initState();
+    _isFavorite = widget.isFavorite;
+  }
+
+  void _toggleFavorite() {
+    setState(() => _isFavorite = !_isFavorite);
+    widget.onFavoriteTap();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final recipe = widget.recipe;
     return Scaffold(
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             pinned: true,
             expandedHeight: 250,
+            actions: [
+              IconButton(
+                tooltip: _isFavorite ? 'Remove from favourites' : 'Add to favourites',
+                onPressed: _toggleFavorite,
+                icon: Icon(
+                  _isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color: _isFavorite ? Colors.redAccent : Colors.white,
+                ),
+              ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               title: Text(recipe.name, maxLines: 1, overflow: TextOverflow.ellipsis),
               background: Image.network(
@@ -40,7 +76,8 @@ class RecipeDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 22),
-                  const Text('Ingredients', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+                  const Text('Ingredients',
+                      style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 12),
                   ...recipe.ingredients.map(
                     (ingredient) => Padding(
@@ -56,7 +93,8 @@ class RecipeDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  const Text('Instructions', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+                  const Text('Instructions',
+                      style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 12),
                   ...recipe.instructions.asMap().entries.map(
                     (entry) => Padding(
@@ -78,7 +116,8 @@ class RecipeDetailScreen extends StatelessWidget {
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: Text(entry.value, style: const TextStyle(fontSize: 15, height: 1.4)),
+                            child: Text(entry.value,
+                                style: const TextStyle(fontSize: 15, height: 1.4)),
                           ),
                         ],
                       ),

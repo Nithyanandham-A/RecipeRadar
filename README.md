@@ -1,17 +1,34 @@
-# recipe_radar
+# RecipeRadar – Week 2
 
-A new Flutter project.
+RecipeRadar is a Flutter recipe browsing app built for the SkillMe internship.
 
-## Getting Started
+## Week 2 features
 
-This project is a starting point for a Flutter application.
+- Navigate from a recipe card to its recipe details using `Navigator.push`.
+- Pass the selected `Recipe` object to the detail screen.
+- Search recipes live by name, category, or cuisine/area (case-insensitive).
+- Show an empty state when a search has no matches.
+- Add or remove recipes from favourites using the heart button.
+- View saved recipes on a separate Favourites tab.
+- Switch between Home and Favourites using the bottom navigation bar.
 
-A few resources to get you started if this is your first Flutter project:
+## Run the project
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+For a web build:
+
+```bash
+flutter build web
+```
+
+## Project structure
+
+- `lib/models/recipe.dart` – Recipe data model
+- `lib/data/recipe_data.dart` – Sample recipe data
+- `lib/screens/home_screen.dart` – Home, search, favourites and bottom navigation
+- `lib/screens/recipe_detail_screen.dart` – Recipe details
+- `lib/widgets/recipe_card.dart` – Reusable recipe card

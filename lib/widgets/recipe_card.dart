@@ -1,14 +1,18 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../models/recipe.dart';
 
 class RecipeCard extends StatelessWidget {
   final Recipe recipe;
+  final bool isFavorite;
   final VoidCallback onTap;
+  final VoidCallback onFavoriteTap;
 
   const RecipeCard({
     super.key,
     required this.recipe,
+    required this.isFavorite,
     required this.onTap,
+    required this.onFavoriteTap,
   });
 
   @override
@@ -22,18 +26,39 @@ class RecipeCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: 124,
-              width: double.infinity,
-              child: Image.network(
-                recipe.imageUrl.trim(),
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  color: const Color(0xFFE5EEE8),
-                  child: const Center(
-                    child: Icon(Icons.restaurant, size: 42, color: Color(0xFF287A58)),
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.network(
+                    recipe.imageUrl.trim(),
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: const Color(0xFFE5EEE8),
+                      child: const Center(
+                        child: Icon(Icons.restaurant, size: 42, color: Color(0xFF287A58)),
+                      ),
+                    ),
                   ),
-                ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Material(
+                      color: Colors.white.withValues(alpha: 0.94),
+                      shape: const CircleBorder(),
+                      child: IconButton(
+                        tooltip: isFavorite ? 'Remove from favourites' : 'Add to favourites',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: onFavoriteTap,
+                        icon: Icon(
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
+                          color: isFavorite ? Colors.redAccent : const Color(0xFF287A58),
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             Padding(

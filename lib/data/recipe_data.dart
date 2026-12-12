@@ -6,7 +6,7 @@ const List<Recipe> sampleRecipes = [
     name: 'Creamy Tomato Pasta',
     category: 'Dinner',
     area: 'Italian',
-    imageUrl: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601',
+    imageUrl: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80',
     ingredients: ['Pasta', 'Tomatoes', 'Cream', 'Garlic', 'Olive oil', 'Basil'],
     instructions: [
       'Cook the pasta in boiling water until tender.',
@@ -21,7 +21,7 @@ const List<Recipe> sampleRecipes = [
     name: 'Vegetable Buddha Bowl',
     category: 'Lunch',
     area: 'Healthy',
-    imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2e' ,
+    imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
     ingredients: ['Rice', 'Chickpeas', 'Avocado', 'Cucumber', 'Carrot', 'Lemon'],
     instructions: [
       'Cook the rice according to its package instructions.',
@@ -36,7 +36,7 @@ const List<Recipe> sampleRecipes = [
     name: 'Fluffy Pancakes',
     category: 'Breakfast',
     area: 'American',
-    imageUrl: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93',
+    imageUrl: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=80',
     ingredients: ['Flour', 'Milk', 'Egg', 'Baking powder', 'Sugar', 'Butter'],
     instructions: [
       'Mix the flour, baking powder and sugar in a bowl.',
@@ -51,7 +51,7 @@ const List<Recipe> sampleRecipes = [
     name: 'Fresh Garden Salad',
     category: 'Lunch',
     area: 'Mediterranean',
-    imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2e',
+    imageUrl: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
     ingredients: ['Lettuce', 'Tomato', 'Cucumber', 'Onion', 'Olives', 'Lemon'],
     instructions: [
       'Wash and dry all vegetables.',
@@ -66,7 +66,7 @@ const List<Recipe> sampleRecipes = [
     name: 'Mango Smoothie',
     category: 'Drinks',
     area: 'Tropical',
-    imageUrl: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625',
+    imageUrl: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=900&q=80',
     ingredients: ['Mango', 'Milk', 'Yogurt', 'Honey', 'Ice'],
     instructions: [
       'Peel and chop the ripe mango.',
@@ -81,7 +81,7 @@ const List<Recipe> sampleRecipes = [
     name: 'Classic Vegetable Soup',
     category: 'Dinner',
     area: 'Homestyle',
-    imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554',
+    imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80',
     ingredients: ['Carrot', 'Potato', 'Beans', 'Onion', 'Vegetable stock', 'Pepper'],
     instructions: [
       'Wash and chop all the vegetables.',

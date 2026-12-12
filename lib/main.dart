@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 
 void main() {
@@ -10,12 +10,13 @@ class RecipeRadarApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const green = Color(0xFF287A58);
     return MaterialApp(
       title: 'RecipeRadar',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF287A58),
+          seedColor: green,
           brightness: Brightness.light,
         ),
         scaffoldBackgroundColor: const Color(0xFFF7F8F5),
