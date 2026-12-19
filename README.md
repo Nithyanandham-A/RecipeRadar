@@ -1,34 +1,36 @@
-# RecipeRadar – Week 2
+# RecipeRadar 🍽️
 
-RecipeRadar is a Flutter recipe browsing app built for the SkillMe internship.
+RecipeRadar is a Flutter-based recipe discovery application that helps users explore meals, search for recipes, and view cooking instructions.
 
-## Week 2 features
+## Features
 
-- Navigate from a recipe card to its recipe details using `Navigator.push`.
-- Pass the selected `Recipe` object to the detail screen.
-- Search recipes live by name, category, or cuisine/area (case-insensitive).
-- Show an empty state when a search has no matches.
-- Add or remove recipes from favourites using the heart button.
-- View saved recipes on a separate Favourites tab.
-- Switch between Home and Favourites using the bottom navigation bar.
+- Fetches real recipes using TheMealDB public API.
+- Displays recipe images and details.
+- Search recipes by name.
+- View ingredients and cooking instructions.
+- Add and view favourite recipes.
+- Handles loading, empty results, and network errors.
+- Retry option when the internet connection fails.
 
-## Run the project
+## Technologies Used
 
-```bash
-flutter pub get
-flutter run
-```
+- Flutter
+- Dart
+- TheMealDB API
+- HTTP package
+- JSON parsing
 
-For a web build:
+## Getting Started
 
-```bash
-flutter build web
-```
+1. Clone the repository.
+2. Run `flutter pub get`.
+3. Run `flutter run`.
 
-## Project structure
+## API
 
-- `lib/models/recipe.dart` – Recipe data model
-- `lib/data/recipe_data.dart` – Sample recipe data
-- `lib/screens/home_screen.dart` – Home, search, favourites and bottom navigation
-- `lib/screens/recipe_detail_screen.dart` – Recipe details
-- `lib/widgets/recipe_card.dart` – Reusable recipe card
+Powered by [TheMealDB](https://www.themealdb.com/api.php).
+
+## Developer
+
+Nithyanandham A
+
