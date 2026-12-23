@@ -1,42 +1,22 @@
 
 import 'package:flutter/material.dart';
-import '../models/recipe.dart';
+import 'package:provider/provider.dart';
 
-class RecipeDetailScreen extends StatefulWidget {
+import '../models/recipe.dart';
+import '../providers/favourites_provider.dart';
+
+class RecipeDetailScreen extends StatelessWidget {
   final Recipe recipe;
-  final bool isFavorite;
-  final VoidCallback onFavoriteTap;
 
   const RecipeDetailScreen({
     super.key,
     required this.recipe,
-    required this.isFavorite,
-    required this.onFavoriteTap,
   });
 
   @override
-  State<RecipeDetailScreen> createState() =>
-      _RecipeDetailScreenState();
-}
-
-class _RecipeDetailScreenState
-    extends State<RecipeDetailScreen> {
-  late bool _isFavorite;
-
-  @override
-  void initState() {
-    super.initState();
-    _isFavorite = widget.isFavorite;
-  }
-
-  void _toggleFavorite() {
-    setState(() => _isFavorite = !_isFavorite);
-    widget.onFavoriteTap();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final recipe = widget.recipe;
+    final favourites = context.watch<FavouritesProvider>();
+    final isFavorite = favourites.isFavourite(recipe.id);
 
     final instructionSteps = recipe.instructions
         .split(RegExp(r'\r?\n+'))
@@ -52,15 +32,19 @@ class _RecipeDetailScreenState
             expandedHeight: 250,
             actions: [
               IconButton(
-                tooltip: _isFavorite
+                tooltip: isFavorite
                     ? 'Remove from favourites'
                     : 'Add to favourites',
-                onPressed: _toggleFavorite,
+                onPressed: () {
+                  context
+                      .read<FavouritesProvider>()
+                      .toggle(recipe);
+                },
                 icon: Icon(
-                  _isFavorite
+                  isFavorite
                       ? Icons.favorite
                       : Icons.favorite_border,
-                  color: _isFavorite
+                  color: isFavorite
                       ? Colors.redAccent
                       : Colors.white,
                 ),
@@ -89,11 +73,9 @@ class _RecipeDetailScreenState
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  20, 22, 20, 32),
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 32),
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     '${recipe.category} • ${recipe.area}',
@@ -102,9 +84,7 @@ class _RecipeDetailScreenState
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-
                   const SizedBox(height: 22),
-
                   const Text(
                     'Ingredients',
                     style: TextStyle(
@@ -112,16 +92,12 @@ class _RecipeDetailScreenState
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 12),
-
                   ...recipe.ingredients.map(
                     (ingredient) => Padding(
-                      padding:
-                          const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.only(bottom: 10),
                       child: Row(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Icon(
                             Icons.check_circle,
@@ -132,17 +108,14 @@ class _RecipeDetailScreenState
                           Expanded(
                             child: Text(
                               ingredient,
-                              style:
-                                  const TextStyle(fontSize: 15),
+                              style: const TextStyle(fontSize: 15),
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 18),
-
                   const Text(
                     'Instructions',
                     style: TextStyle(
@@ -150,21 +123,16 @@ class _RecipeDetailScreenState
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 12),
-
                   ...instructionSteps.asMap().entries.map(
                     (entry) => Padding(
-                      padding:
-                          const EdgeInsets.only(bottom: 15),
+                      padding: const EdgeInsets.only(bottom: 15),
                       child: Row(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CircleAvatar(
                             radius: 14,
-                            backgroundColor:
-                                const Color(0xFFE2EFE7),
+                            backgroundColor: const Color(0xFFE2EFE7),
                             child: Text(
                               '${entry.key + 1}',
                               style: const TextStyle(

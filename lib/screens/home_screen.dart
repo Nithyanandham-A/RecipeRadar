@@ -1,7 +1,9 @@
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/recipe.dart';
+import '../providers/favourites_provider.dart';
 import '../services/recipe_api.dart';
 import '../widgets/recipe_card.dart';
 import 'recipe_detail_screen.dart';
@@ -24,19 +26,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String _searchQuery = 'chicken';
 
-  final Set<String> _favoriteIds = <String>{};
-  final Map<String, Recipe> _savedRecipes = {};
-
-  List<Recipe> get _favoriteRecipes =>
-      _savedRecipes.values.toList();
-
   @override
   void initState() {
     super.initState();
 
     _searchController.text = 'chicken';
-
-    // Fetch real recipes when the app launches.
     _recipesFuture = _recipeApi.searchRecipes('chicken');
   }
 
@@ -55,38 +49,21 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  void _toggleFavorite(Recipe recipe) {
-    setState(() {
-      if (_favoriteIds.contains(recipe.id)) {
-        _favoriteIds.remove(recipe.id);
-        _savedRecipes.remove(recipe.id);
-      } else {
-        _favoriteIds.add(recipe.id);
-        _savedRecipes[recipe.id] = recipe;
-      }
-    });
-  }
-
   Future<void> _openRecipe(Recipe recipe) async {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => RecipeDetailScreen(
-          recipe: recipe,
-          isFavorite: _favoriteIds.contains(recipe.id),
-          onFavoriteTap: () => _toggleFavorite(recipe),
-        ),
+        builder: (_) => RecipeDetailScreen(recipe: recipe),
       ),
     );
-
-    if (mounted) {
-      setState(() {});
-    }
   }
 
   @override
   Widget build(BuildContext context) {
     final isHome = _selectedIndex == 0;
+
+    final favourites = context.watch<FavouritesProvider>();
+    final favoriteRecipes = favourites.favouriteRecipes;
 
     return Scaffold(
       appBar: AppBar(
@@ -113,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: isHome
           ? _buildHomeContent()
           : _buildRecipeGrid(
-              _favoriteRecipes,
+              favoriteRecipes,
               emptyMessage: 'No favourites yet',
               emptySubtitle:
                   'Tap the heart on a recipe to save it here.',
@@ -384,9 +361,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             return RecipeCard(
               recipe: recipe,
-              isFavorite: _favoriteIds.contains(recipe.id),
               onTap: () => _openRecipe(recipe),
-              onFavoriteTap: () => _toggleFavorite(recipe),
             );
           },
           childCount: recipes.length,

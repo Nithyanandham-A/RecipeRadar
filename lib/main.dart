@@ -1,8 +1,22 @@
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'providers/favourites_provider.dart';
 import 'screens/home_screen.dart';
 
-void main() {
-  runApp(const RecipeRadarApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final favouritesProvider = FavouritesProvider();
+  await favouritesProvider.loadFavourites();
+
+  runApp(
+    ChangeNotifierProvider.value(
+      value: favouritesProvider,
+      child: const RecipeRadarApp(),
+    ),
+  );
 }
 
 class RecipeRadarApp extends StatelessWidget {
@@ -11,9 +25,14 @@ class RecipeRadarApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const green = Color(0xFF287A58);
+
     return MaterialApp(
       title: 'RecipeRadar',
       debugShowCheckedModeBanner: false,
+
+      themeMode: ThemeMode.system,
+
+      // Light theme
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: green,
@@ -26,6 +45,17 @@ class RecipeRadarApp extends StatelessWidget {
           surfaceTintColor: Colors.transparent,
         ),
       ),
+
+      // Dark theme
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: green,
+          brightness: Brightness.dark,
+        ),
+        scaffoldBackgroundColor: const Color(0xFF121A16),
+        useMaterial3: true,
+      ),
+
       home: const HomeScreen(),
     );
   }

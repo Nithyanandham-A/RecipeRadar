@@ -1,36 +1,91 @@
-# RecipeRadar 🍽️
 
-RecipeRadar is a Flutter-based recipe discovery application that helps users explore meals, search for recipes, and view cooking instructions.
+# 🍽️ RecipeRadar
 
-## Features
+RecipeRadar is a Flutter-based recipe discovery application that helps users explore meals, search recipes, view cooking instructions, and save their favourite recipes.
 
-- Fetches real recipes using TheMealDB public API.
-- Displays recipe images and details.
+## ✨ Features
+
+- Browse recipes using TheMealDB API.
 - Search recipes by name.
-- View ingredients and cooking instructions.
-- Add and view favourite recipes.
-- Handles loading, empty results, and network errors.
-- Retry option when the internet connection fails.
+- View recipe details and ingredients.
+- Save and remove favourite recipes.
+- Provider state management.
+- Local storage using SharedPreferences.
+- Favourites available offline.
+- Light and dark themes following system settings.
+- Responsive recipe interface.
+- Loading and error handling for images.
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - Flutter
 - Dart
+- Provider
+- SharedPreferences
+- HTTP
 - TheMealDB API
-- HTTP package
-- JSON parsing
 
-## Getting Started
+## 📸 Screenshots
 
-1. Clone the repository.
-2. Run `flutter pub get`.
-3. Run `flutter run`.
+Add screenshots of:
+- Home screen
+- Recipe details
+- Favourites screen
+- Dark mode
 
-## API
+## 🚀 Getting Started
 
-Powered by [TheMealDB](https://www.themealdb.com/api.php).
+Clone the repository:
 
-## Developer
+```bash
+git clone https://github.com/Nithyanandham-A/RecipeRadar.git
+```
+
+Navigate into the project:
+
+```bash
+cd RecipeRadar
+```
+
+Install dependencies:
+
+```bash
+flutter pub get
+```
+
+Run the application:
+
+```bash
+flutter run
+```
+
+Build for Web:
+
+```bash
+flutter build web --release
+```
+
+## 🌐 API Credit
+
+Recipe data provided by [TheMealDB](https://www.themealdb.com/).
+
+## 👨‍💻 Developer
 
 Nithyanandham A
 
+GitHub: [Nithyanandham-A](https://github.com/Nithyanandham-A)
+
+
+## 📸 Screenshots
+
+### Home Screen
+![Home](screenshots/home.png)
+
+### Recipe Details
+![Recipe Details](screenshots/recipe_details.png)
+
+### Favourites
+![Favourites](screenshots/favourites.png)
+
+### Dark Mode
+![Dark Mode](screenshots/dark_mode.png)
